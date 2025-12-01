@@ -222,27 +222,27 @@ public abstract class DeepBotAuto extends XDriveAuto {
     }
 
 
-    public double getXFromSonic(){
-        return 64.0 - bot.sonicLeft.getDistanceAsync(25, DistanceUnit.INCH);
-    }
-
-    public class SonicXAdjuster implements Runnable{
-        public SonicXAdjuster(){
-            bot.sonicLeft.getDistanceAsync(0, DistanceUnit.INCH);
-        }
-        public void run(){
-            double dist = bot.sonicLeft.getDistanceAsync(25, DistanceUnit.INCH);
-            if (dist<0 || bot.getPose().y < 16){
-                return;
-            }
-            double xMeas = 64.8 - dist;
-            if (Math.abs(xMeas - bot.getPose().x) > 4){
-                return;
-            }
-            double xEst = 0.25*xMeas + 0.75*bot.getPose().x;
-            bot.setPose(xEst, bot.getPose().y, Math.toDegrees(bot.getPose().h));
-        }
-    }
+//    public double getXFromSonic(){
+//        return 64.0 - bot.sonicLeft.getDistanceAsync(25, DistanceUnit.INCH);
+//    }
+//
+//    public class SonicXAdjuster implements Runnable{
+//        public SonicXAdjuster(){
+//            bot.sonicLeft.getDistanceAsync(0, DistanceUnit.INCH);
+//        }
+//        public void run(){
+//            double dist = bot.sonicLeft.getDistanceAsync(25, DistanceUnit.INCH);
+//            if (dist<0 || bot.getPose().y < 16){
+//                return;
+//            }
+//            double xMeas = 64.8 - dist;
+//            if (Math.abs(xMeas - bot.getPose().x) > 4){
+//                return;
+//            }
+//            double xEst = 0.25*xMeas + 0.75*bot.getPose().x;
+//            bot.setPose(xEst, bot.getPose().y, Math.toDegrees(bot.getPose().h));
+//        }
+//    }
 
 
 }
