@@ -21,27 +21,14 @@ public class DeepTestAuto  extends DeepBotAuto {
         setBot(bot);
 
 
-        bot.setClawPosition(DeepBot.CLAW_CLOSED);
-        bot.setSlideInches(DeepBot.SLIDE_BASE_LENGTH);
-
         autoWaitForStart();
 
-        bot.setPose(0, 0, 0);
+//        bot.setPose(0, 0, 0);
 
 
-        bot.setArmDegrees(70);
-        ElapsedTime et = new ElapsedTime();
-        while (opModeIsActive() && bot.isArmBusy()){
-            continue;
-        }
 
-        bot.setSlideInches(44);
-        et.reset();
-        while (opModeIsActive() && bot.isSlideBusy()){
-            continue;
-        }
 
-        double seconds = et.seconds();
+
 
 
 
@@ -49,11 +36,6 @@ public class DeepTestAuto  extends DeepBotAuto {
             Pose pose = bot.getPose();
             telemetry.addData("Pose", "x = %.1f  y = %.1f  h = %.1f",
                     pose.x, pose.y, Math.toDegrees(pose.h));
-            telemetry.addData("arm", "target = %d  actual = %d",
-                    bot.armMotor.getTargetPosition(), bot.armMotor.getCurrentPosition());
-            telemetry.addData("slide", "target = %d  actual = %d",
-                    bot.slideMotor.getTargetPosition(), bot.slideMotor.getCurrentPosition());
-            telemetry.addData("seconds", seconds);
             telemetry.update();
 
         }

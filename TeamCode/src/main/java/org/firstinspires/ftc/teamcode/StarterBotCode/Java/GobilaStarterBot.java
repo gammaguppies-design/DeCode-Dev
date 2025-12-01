@@ -1,17 +1,14 @@
 package org.firstinspires.ftc.teamcode.StarterBotCode.Java;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.deepbot.DeepBot;
 import org.firstinspires.ftc.teamcode.util.Toggle;
 @TeleOp
 public class GobilaStarterBot extends LinearOpMode {
@@ -65,7 +62,7 @@ public class GobilaStarterBot extends LinearOpMode {
 
 
 
-        StarterBotTeleop.LaunchState launchState = StarterBotTeleop.LaunchState.IDLE;
+        GobliudaTeleop.LaunchState launchState = GobliudaTeleop.LaunchState.IDLE;
 
                 leftDrive = hardwareMap.get(DcMotor.class, "left_drive");
                 rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
@@ -112,24 +109,24 @@ public class GobilaStarterBot extends LinearOpMode {
                         switch (launchState) {
                             case IDLE:
                                 if (shotRequested == true) {
-                                    launchState = StarterBotTeleop.LaunchState.SPIN_UP;
+                                    launchState = GobliudaTeleop.LaunchState.SPIN_UP;
                                 }
                                 break;
                             case SPIN_UP:
                                 launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
                                 if (launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
-                                    launchState = StarterBotTeleop.LaunchState.LAUNCH;
+                                    launchState = GobliudaTeleop.LaunchState.LAUNCH;
                                 }
                                 break;
                             case LAUNCH:
                                 leftFeeder.setPower(FULL_SPEED);
                                 rightFeeder.setPower(FULL_SPEED);
                                 feederTimer.reset();
-                                launchState = StarterBotTeleop.LaunchState.LAUNCHING;
+                                launchState = GobliudaTeleop.LaunchState.LAUNCHING;
                                 break;
                             case LAUNCHING:
                                 if (feederTimer.seconds() > FEED_TIME_SECONDS) {
-                                    launchState = StarterBotTeleop.LaunchState.IDLE;
+                                    launchState = GobliudaTeleop.LaunchState.IDLE;
                                     leftFeeder.setPower(STOP_SPEED);
                                     rightFeeder.setPower(STOP_SPEED);
                                     break;
