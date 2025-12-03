@@ -320,8 +320,8 @@ public class NedBotTeleOp2 extends LinearOpMode {
                         leftIntake.setPower(0.9);
                         leftIntakeRotate.setPosition(0.3);
                         rightIntakeRotate.setPosition(0.7);
-                        ramp.setPosition(0.75);
-                        sleep(1000);
+                        ramp.setPosition(0.9);
+//                        sleep(1000);
                         flyWheel.setPower(-1);
 
 

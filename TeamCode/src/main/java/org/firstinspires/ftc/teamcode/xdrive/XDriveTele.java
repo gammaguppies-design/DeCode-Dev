@@ -25,7 +25,7 @@ public class XDriveTele extends LinearOpMode {
     public void runOpMode(){
         bot = new XDrive();
         bot.init(hardwareMap);
-        bot.setPose(0, 0, 0);
+//        bot.setPose(0, 0, 0);
 
         waitForStart();
 
@@ -59,7 +59,7 @@ public class XDriveTele extends LinearOpMode {
         Pose vel = bot.getVelocity();
         if (toggleX1.update()){
             double newHeading = 90;
-            bot.setPose(pose.x, pose.y, newHeading);
+//            bot.setPose(pose.x, pose.y, newHeading);
             pose = bot.getPose();
         }
         double gpx = gamepad1.left_stick_x;

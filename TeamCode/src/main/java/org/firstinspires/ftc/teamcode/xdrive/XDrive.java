@@ -90,7 +90,7 @@ public class XDrive {
 
     public Pose getPose(){ return localizer.getPose(); }
 
-    public void setPose(double x, double y, double hDegrees){
+    public void setpose(double x, double y, double hDegrees){
         localizer.setPose(x, y, hDegrees);
     }
 

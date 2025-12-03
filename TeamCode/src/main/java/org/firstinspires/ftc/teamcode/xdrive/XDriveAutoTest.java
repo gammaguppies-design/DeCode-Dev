@@ -17,7 +17,7 @@ public class XDriveAutoTest extends XDriveAuto {
         // Provide MyAuto with a reference to the MyBot object
 
         // Tell the MyBot object where it is starting on the field (coordinates and orientation)
-        bot.setPose(0, 0, 0);
+//        bot.setPose(0, 0, 0);
 
         // Wait for the start button to be pressed
         waitForStart();
