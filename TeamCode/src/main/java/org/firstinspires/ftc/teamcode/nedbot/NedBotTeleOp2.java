@@ -270,12 +270,18 @@ public class NedBotTeleOp2 extends LinearOpMode {
             boolean ToggledX2 = toggleX2.update();
             boolean Toggledb2 = toggleb2.update();
             boolean ToggledY1 = toggleY1.update();
-//            else{
-//                leftFrontDrive.setPower(left);
-//                leftBackDrive.setPower(left);
-//                rightFrontDrive.setPower(right);
-//                rightBackDrive.setPower(right);
-//            }
+
+
+
+
+
+
+
+
+
+
+
+
 
             if (ToggledY1) {
                 if (yState == false) {
@@ -316,69 +322,16 @@ public class NedBotTeleOp2 extends LinearOpMode {
                     if (ToggledX2) {
                         rightIntake.setDirection(DcMotorSimple.Direction.FORWARD);
                         leftIntake.setDirection(DcMotorSimple.Direction.FORWARD);
-                        rightIntake.setPower(0.9);
-                        leftIntake.setPower(0.9);
+                        rightIntake.setPower(0.6);
+                        leftIntake.setPower(0.6);
                         leftIntakeRotate.setPosition(0.3);
                         rightIntakeRotate.setPosition(0.7);
-                        ramp.setPosition(0.9);
-//                        sleep(1000);
+                        ramp.setPosition(6);
                         flyWheel.setPower(-1);
 
 
                     }
             }
-
-
-
-
-
-            /* Here we handle the three buttons that have direct control of the intake speed.
-            These control the continuous rotation servo that pulls elements into the robot,
-            If the user presses A, it sets the intake power to the final variable that
-            holds the speed we want to collect at.
-            If the user presses X, it sets the servo to Off.
-            And if the user presses B it reveres the servo to spit out the element.*/
-
-            /* TECH TIP: If Else statements:
-            We're using an else if statement on "gamepad1.x" and "gamepad1.b" just in case
-            multiple buttons are pressed at the same time. If the driver presses both "a" and "x"
-            at the same time. "a" will win over and the intake will turn on. If we just had
-            three if statements, then it will set the intake servo's power to multiple speeds in
-            one cycle. Which can cause strange behavior. */
-
-
-//
-//            switch (intakeState){
-//                case OFF:
-//                    if (x1Toggled){
-//                        intakeState = IntakeState.OFF;
-//                    }
-//                    break;
-//                case INTAKE:
-//                    if (a1Toggled){
-//                        intakeState = IntakeState.INTAKE;
-//                    }
-//                case DEPOSIT:
-//                    if (b1Toggled){
-//                        intakeState = IntakeState.DEPOSIT;
-//                    }
-//            }
-//
-//            switch (intakeState){
-//                case OFF:
-//                    intakeLeft.setPower(1);
-//                    intakeRight.setPower(1);
-//                    break;
-//                case INTAKE:
-//                    intakeLeft.setPower(INTAKE_COLLECT);
-//                    intakeRight.setPower(INTAKE_COLLECT);
-//                    break;
-//                case DEPOSIT:
-//                    intakeLeft.setPower(INTAKE_DEPOSIT);
-//                    intakeRight.setPower(INTAKE_DEPOSIT);
-//                    break;
-//            }
-
 
         }
     }

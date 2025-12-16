@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.util.Pose;
 
 import java.util.List;
 
-public class XDrive {
+public class XDrive{
 
     // TODO: Set values of TICKS_PER_INCH, STRAFE_RATIO, TICKS_PER_RAD, and MAX_TICKS_PER_SEC for the actual robot
     public static final double TICKS_PER_INCH = 33.69; // Ticks per inch (TPI) of forward travel
@@ -23,15 +23,29 @@ public class XDrive {
 
     public DcMotorEx bl, fl, br, fr;
     public IMU imu;
+    double headingOffsetRadians = 0;
 
-    public double headingOffsetRadians = 0;
+
     private int ticksBL = 0, ticksFL = 0, ticksFR = 0, ticksBR = 0;
     private Pose pose = new Pose(0, 0, 0);
     private Pose velocity = new Pose(0, 0, 0);
 
     public Localizer localizer;
     public OtosLocalizer otosLoc;
+    private void setHeadingRadians(double headingRadians){
+        double rawHeading = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
+        headingOffsetRadians = AngleUnit.normalizeRadians(headingRadians - rawHeading);
+    }
 
+    public void setspose(double x, double y, double hDegrees) {
+        double hRadians = Math.toRadians(hDegrees);
+        setHeadingRadians(hRadians);
+        ticksBL = bl.getCurrentPosition();
+        ticksFL = fl.getCurrentPosition();
+        ticksFR = fr.getCurrentPosition();
+        ticksBR = br.getCurrentPosition();
+        pose = new Pose(x, y, hRadians);
+    }
     public void init(HardwareMap hwMap){
 
         List<LynxModule> allHubs = hwMap.getAll(LynxModule.class);
@@ -90,9 +104,9 @@ public class XDrive {
 
     public Pose getPose(){ return localizer.getPose(); }
 
-    public void setpose(double x, double y, double hDegrees){
-        localizer.setPose(x, y, hDegrees);
-    }
+//    public void setpose(double x, double y, double hDegrees){
+//        localizer.setPose(x, y, hDegrees);
+//    }
 
     public Pose getVelocity(){
         return localizer.getVelocity();
@@ -139,6 +153,9 @@ public class XDrive {
         localizer.update();
     }
 
+
+
+
     public class OtosLocalizer implements Localizer {
         public SparkFunOTOS otos;
         public Pose pose = new Pose(0,0,0);
@@ -166,9 +183,7 @@ public class XDrive {
         }
 
         public void setPose(double x, double y, double headingDegrees){
-            SparkFunOTOS.Pose2D pose2D = new SparkFunOTOS.Pose2D(x, y, Math.toRadians(headingDegrees));
-            otos.setPosition(pose2D);
-            pose = new Pose(x, y, Math.toRadians(headingDegrees));
+
         }
 
         public Pose getPose(){
@@ -231,6 +246,7 @@ public class XDrive {
             ticksBR = br.getCurrentPosition();
             pose = new Pose(x, y, hRadians);
         }
+
 
 
         public Pose getVelocity(){
